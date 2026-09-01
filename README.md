@@ -38,19 +38,6 @@ Provide a button to go back to the BMI form to calculate again.
 STEP 8: Enhancements
 Add styling using CSS or Tailwind.
 ## PROGRAM
-# MAIN.JSX
-```
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App.jsx";
-import "./App.css";
-
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
-```
 # APP.JSX
 ```
 import { useState } from "react";
@@ -59,147 +46,154 @@ import "./App.css";
 function App() {
   const [height, setHeight] = useState("");
   const [weight, setWeight] = useState("");
-  const [bmi, setBmi] = useState("");
+  const [bmi, setBmi] = useState(null);
   const [category, setCategory] = useState("");
 
-  function calculateBMI() {
-    if (height === "" || weight === "") {
-      alert("Please enter height and weight");
+  const calculateBMI = () => {
+    if (!height || !weight) {
+      alert("Please enter your height and weight.");
       return;
     }
 
-    const heightMeter = Number(height) / 100;
-    const weightKg = Number(weight);
+    const heightInMeters = height / 100;
+    const bmiResult = weight / (heightInMeters * heightInMeters);
 
-    const result = weightKg / (heightMeter * heightMeter);
+    setBmi(bmiResult.toFixed(2));
 
-    setBmi(result.toFixed(2));
-
-    if (result < 18.5) {
+    if (bmiResult < 18.5) {
       setCategory("Underweight");
-    } else if (result < 25) {
+    } else if (bmiResult < 25) {
       setCategory("Normal Weight");
-    } else if (result < 30) {
+    } else if (bmiResult < 30) {
       setCategory("Overweight");
     } else {
       setCategory("Obese");
     }
-  }
+  };
 
-  function reset() {
+  const resetCalculator = () => {
     setHeight("");
     setWeight("");
-    setBmi("");
+    setBmi(null);
     setCategory("");
-  }
+  };
 
   return (
-    <div className="page">
+    <div className="app">
 
-      <header>
-        <h2>BMI Calculator</h2>
-        <p>Health & Wellness</p>
+      {/* Header */}
+      <header className="header">
+        <h1>BMI Calculator</h1>
+        <p>Calculate your Body Mass Index</p>
       </header>
 
-      <main>
-        <div className="left">
-          <p className="small-title">HEALTH • FITNESS • WELLNESS</p>
+      {/* Main Content */}
+      <main className="container">
 
-          <h1>
-            Know Your
-            <br />
-            <span>Body Mass Index</span>
-          </h1>
+        {/* Calculator */}
+        <section className="calculator-card">
 
-          <p className="description">
-            Calculate your Body Mass Index easily by entering
-            your height and weight.
-          </p>
-        </div>
+          <h2>Calculate Your BMI</h2>
 
-        <div className="calculator">
+          <div className="input-group">
+            <label>Height (cm)</label>
 
-          <h2>BMI Calculator</h2>
-          <p>Enter your details</p>
-
-          <label>Height</label>
-
-          <div className="input-box">
             <input
               type="number"
-              placeholder="Enter height"
+              placeholder="Enter your height"
               value={height}
               onChange={(e) => setHeight(e.target.value)}
             />
-            <span>cm</span>
           </div>
 
-          <label>Weight</label>
+          <div className="input-group">
+            <label>Weight (kg)</label>
 
-          <div className="input-box">
             <input
               type="number"
-              placeholder="Enter weight"
+              placeholder="Enter your weight"
               value={weight}
               onChange={(e) => setWeight(e.target.value)}
             />
-            <span>kg</span>
           </div>
 
-          <div className="buttons">
-            <button onClick={calculateBMI}>
+          <div className="button-group">
+
+            <button
+              className="calculate-btn"
+              onClick={calculateBMI}
+            >
               Calculate BMI
             </button>
 
-            <button className="reset" onClick={reset}>
+            <button
+              className="reset-btn"
+              onClick={resetCalculator}
+            >
               Reset
             </button>
+
           </div>
 
+          {/* Result */}
           {bmi && (
             <div className="result">
-              <p>Your BMI</p>
-              <h1>{bmi}</h1>
-              <h3>{category}</h3>
+
+              <h3>Your BMI</h3>
+
+              <div className="bmi-value">
+                {bmi}
+              </div>
+
+              <p>{category}</p>
+
             </div>
           )}
 
-        </div>
+        </section>
+
+        {/* BMI Categories */}
+        <section className="info-card">
+
+          <h2>BMI Categories</h2>
+
+          <div className="category-row">
+            <span>Below 18.5</span>
+            <strong>Underweight</strong>
+          </div>
+
+          <div className="category-row">
+            <span>18.5 - 24.9</span>
+            <strong>Normal Weight</strong>
+          </div>
+
+          <div className="category-row">
+            <span>25.0 - 29.9</span>
+            <strong>Overweight</strong>
+          </div>
+
+          <div className="category-row">
+            <span>30.0 and above</span>
+            <strong>Obese</strong>
+          </div>
+
+        </section>
+
       </main>
 
-      <section className="categories">
+      {/* Footer */}
+      <footer className="footer">
 
-        <h2>BMI Categories</h2>
+        <p>
+          © 2026 BMI Calculator
+        </p>
 
-        <div className="category-container">
+        <p>
+          Name: <strong>SHAIK SOPHIE FATIMA</strong>
+          {" | "}
+          Register Number: <strong>212224043002</strong>
+        </p>
 
-          <div>
-            <h3>Underweight</h3>
-            <p>Below 18.5</p>
-          </div>
-
-          <div>
-            <h3>Normal</h3>
-            <p>18.5 - 24.9</p>
-          </div>
-
-          <div>
-            <h3>Overweight</h3>
-            <p>25 - 29.9</p>
-          </div>
-
-          <div>
-            <h3>Obese</h3>
-            <p>30 and above</p>
-          </div>
-
-        </div>
-
-      </section>
-
-      <footer>
-        Name: <b>SHAIK SOPHIE FATIMA</b> |
-        Register No: <b>212224043002</b>
       </footer>
 
     </div>
@@ -208,8 +202,238 @@ function App() {
 
 export default App;
 ```
+# APP.CSS
+```
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #1f2937;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+
+.header {
+  background: #2563eb;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.header h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 18px;
+}
+
+/* Main */
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 50px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+/* Cards */
+
+.calculator-card,
+.info-card {
+  background: white;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.calculator-card h2,
+.info-card h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #1e3a8a;
+}
+
+/* Input */
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: #2563eb;
+}
+
+/* Buttons */
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.calculate-btn,
+.reset-btn {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.calculate-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.calculate-btn:hover {
+  background: #1d4ed8;
+}
+
+.reset-btn {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.reset-btn:hover {
+  background: #d1d5db;
+}
+
+/* Result */
+
+.result {
+  margin-top: 30px;
+  padding: 25px;
+  text-align: center;
+  background: #eff6ff;
+  border-radius: 12px;
+}
+
+.result h3 {
+  margin-bottom: 10px;
+}
+
+.bmi-value {
+  font-size: 42px;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.result p {
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* Categories */
+
+.category-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.category-row:last-child {
+  border-bottom: none;
+}
+
+.category-row span {
+  color: #6b7280;
+}
+
+.category-row strong {
+  color: #2563eb;
+}
+
+/* Footer */
+
+.footer {
+  margin-top: auto;
+  background: #111827;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  line-height: 1.8;
+}
+
+.footer strong {
+  color: #60a5fa;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+  .container {
+    grid-template-columns: 1fr;
+    width: 92%;
+    margin: 30px auto;
+  }
+
+  .header h1 {
+    font-size: 32px;
+  }
+
+  .calculator-card,
+  .info-card {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .button-group {
+    flex-direction: column;
+  }
+
+  .header {
+    padding: 30px 15px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .container {
+    margin: 20px auto;
+  }
+}
+```
 ## OUTPUT
-<img width="1920" height="1140" alt="image" src="https://github.com/user-attachments/assets/e92ef7b3-be46-4b2d-9914-0c590eff2fdf" />
+<img width="1917" height="1031" alt="image" src="https://github.com/user-attachments/assets/cba8507b-1dc8-4fe3-aa04-1439eb1a0756" />
+
 
 ## RESULT
 The BMI Calculator successfully takes user input for height and weight, performs the BMI calculation in real-time using React state and event handling, and displays the BMI value along with the corresponding health category.
